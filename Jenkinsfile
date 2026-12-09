@@ -3,28 +3,23 @@ pipeline {
 
     stages {
 
-        stage('Clonar Repositorio') {
+        stage('Build Docker') {
             steps {
-                echo 'Obteniendo codigo desde GitHub'
+                bat 'docker compose build'
             }
         }
 
-        stage('Construir Contenedores') {
+        stage('Start Containers') {
             steps {
-                echo 'Ejecutando docker compose build'
+                bat 'docker compose up -d'
             }
         }
 
-        stage('Levantar Servicios') {
+        stage('Test Application') {
             steps {
-                echo 'Ejecutando docker compose up'
+                bat 'curl http://localhost:5000'
             }
         }
 
-        stage('Verificar Aplicacion') {
-            steps {
-                echo 'Validando aplicacion Flask'
-            }
-        }
     }
 }
