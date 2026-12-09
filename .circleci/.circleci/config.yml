@@ -1,0 +1,33 @@
+version: 2.1
+
+jobs:
+  build-and-test:
+    machine: true
+
+    steps:
+      - checkout
+
+      - run:
+          name: Build containers
+          command: docker compose build
+
+      - run:
+          name: Start containers
+          command: docker compose up -d
+
+      - run:
+          name: Verify application
+          command: |
+            sleep 20
+            curl http://localhost:5000
+
+      - run:
+          name: Stop containers
+          command: docker compose down
+
+workflows:
+  version: 2
+
+  pipeline:
+    jobs:
+      - build-and-test
