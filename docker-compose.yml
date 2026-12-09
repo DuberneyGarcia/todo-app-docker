@@ -13,7 +13,7 @@ services:
     image: mysql:8.0
 
     env_file:
-      - .env
+  - .env.example
 
     ports:
       - "3306:3306"
